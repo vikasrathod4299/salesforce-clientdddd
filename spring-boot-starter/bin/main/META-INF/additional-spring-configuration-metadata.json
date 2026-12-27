@@ -1,0 +1,16 @@
+{
+  "properties": [
+    {
+      "name": "salesforce.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to enable the Salesforce SOQL client auto-configuration.",
+      "defaultValue": true
+    }
+  ],
+  "hints": [
+    {
+      "name": "salesforce.api-version",
+      "values": [ { "value": "v62.0" } ]
+    }
+  ]
+}

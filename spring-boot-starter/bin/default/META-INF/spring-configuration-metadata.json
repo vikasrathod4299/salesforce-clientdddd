@@ -1,0 +1,149 @@
+{
+  "groups": [
+    {
+      "name": "salesforce",
+      "type": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties"
+    },
+    {
+      "name": "salesforce.auth",
+      "type": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties",
+      "sourceMethod": "public SalesforceProperties.@NotNull @Valid Auth auth() "
+    },
+    {
+      "name": "salesforce.http",
+      "type": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Http",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties",
+      "sourceMethod": "public SalesforceProperties.@NotNull @Valid Http http() "
+    },
+    {
+      "name": "salesforce.query",
+      "type": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Query",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties",
+      "sourceMethod": "public SalesforceProperties.@NotNull @Valid Query query() "
+    },
+    {
+      "name": "salesforce.validation",
+      "type": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Validation",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties",
+      "sourceMethod": "public SalesforceProperties.@NotNull @Valid Validation validation() "
+    },
+    {
+      "name": "salesforce.validation.health",
+      "type": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Health",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Validation",
+      "sourceMethod": "public SalesforceProperties.@NotNull @Valid Health health() "
+    }
+  ],
+  "properties": [
+    {
+      "name": "salesforce.api-version",
+      "type": "java.lang.String",
+      "description": "REST API version, e.g. v62.0",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties",
+      "defaultValue": "v62.0"
+    },
+    {
+      "name": "salesforce.auth.client-id",
+      "type": "java.lang.String",
+      "description": "connected app consumer key",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth"
+    },
+    {
+      "name": "salesforce.auth.client-secret",
+      "type": "java.lang.String",
+      "description": "connected app consumer secret",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth"
+    },
+    {
+      "name": "salesforce.auth.password",
+      "type": "java.lang.String",
+      "description": "integration user password (password flow)",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth"
+    },
+    {
+      "name": "salesforce.auth.refresh-skew",
+      "type": "java.time.Duration",
+      "description": "how long before token-ttl elapses to refresh proactively",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth",
+      "defaultValue": "60s"
+    },
+    {
+      "name": "salesforce.auth.security-token",
+      "type": "java.lang.String",
+      "description": "security token appended to the password (password flow; optional if the IP is trusted)",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth"
+    },
+    {
+      "name": "salesforce.auth.token-ttl",
+      "type": "java.time.Duration",
+      "description": "token lifetime for proactive refresh; unset means refresh only on 401",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth"
+    },
+    {
+      "name": "salesforce.auth.token-url",
+      "type": "java.net.URI",
+      "description": "token endpoint; required for client-credentials, defaults to https:\/\/login.salesforce.com\/services\/oauth2\/token for password",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth"
+    },
+    {
+      "name": "salesforce.auth.type",
+      "type": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$AuthType",
+      "description": "the OAuth flow; required unless the application defines its own SalesforceAuthProvider bean",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth"
+    },
+    {
+      "name": "salesforce.auth.username",
+      "type": "java.lang.String",
+      "description": "integration user name (password flow)",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Auth"
+    },
+    {
+      "name": "salesforce.http.connect-timeout",
+      "type": "java.time.Duration",
+      "description": "connection timeout",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Http",
+      "defaultValue": "10s"
+    },
+    {
+      "name": "salesforce.http.read-timeout",
+      "type": "java.time.Duration",
+      "description": "read timeout",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Http",
+      "defaultValue": "60s"
+    },
+    {
+      "name": "salesforce.query.batch-size",
+      "type": "java.lang.Integer",
+      "description": "rows per page (200..2000), or 0 for the server default",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Query",
+      "defaultValue": 0
+    },
+    {
+      "name": "salesforce.query.warn-url-length",
+      "type": "java.lang.Integer",
+      "description": "log a WARN when an encoded query URL is longer than this",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Query",
+      "defaultValue": 16000
+    },
+    {
+      "name": "salesforce.validation.health.enabled",
+      "type": "java.lang.Boolean",
+      "description": "whether to register the salesforceSchema health indicator (requires Actuator)",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Health",
+      "defaultValue": false
+    },
+    {
+      "name": "salesforce.validation.mode",
+      "type": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$ValidationMode",
+      "description": "what startup validation does",
+      "sourceType": "com.powertakeoff.salesforce.autoconfigure.SalesforceProperties$Validation",
+      "defaultValue": "warn"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}
